@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- sgj-v6 (2026-12-03): 관제탑 접속 통계를 «메모·설정» 탭 아래 단추(로그아웃 옆)로 옮김(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -11,6 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<style id="hc-menu-css">/* 관제탑 접속 통계 자리 (2026-12-03): 관제탑 주인에게만 보임 · 인쇄 때 숨김 · 글자 줄바꿈 안 함 */
+html:not(.hc-owner) [data-hc-menu],html:not(.hc-owner) .hc-only{display:none!important}
+[data-hc-menu]{white-space:nowrap}
+@media print{[data-hc-menu],.hc-only{display:none!important}}
+</style>
 </head>
 <body>
   <div id="app">
@@ -27,6 +33,6 @@
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <script type="module" src="js/app.js"></script>
-<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="segyeopjul" defer></script>
+<script src="https://artist4rhythm-hub.github.io/hyunwoo-control/connect.js" data-app="segyeopjul" data-menu defer></script>
 </body>
 </html>
