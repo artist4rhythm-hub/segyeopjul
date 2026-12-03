@@ -1,3 +1,4 @@
+/* sgj-v6 (2026-12-03): 관제탑 접속 통계를 «메모·설정» 탭 아래 단추(로그아웃 옆)로 옮김(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) */
 // 세 겹 줄 — 1차 웹앱
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {
@@ -914,7 +915,7 @@ function renderMe() {
     </form>
     ${S.noteKey ? '<div class="card stack"><p class="fine">‘나만 보기’ 메모가 이 휴대폰에서 열려 있어요. 다른 사람과 함께 쓰는 기기라면 잠가 두세요.</p><button type="button" class="btn small" data-action="lock-device">이 휴대폰에서 메모 잠그기</button></div>' : ''}
     <div class="card"><h2 class="h2">도움이 필요할 때</h2>${HELP_LINES.map((h) => `<div class="help"><strong>${esc(h.num)}</strong><span>${esc(h.name)} · ${esc(h.when)}</span></div>`).join('')}</div>
-    <div class="btns"><button type="button" class="btn" data-action="logout">로그아웃</button>
+    <div class="btns"><button type="button" class="btn" data-action="logout">로그아웃</button><button type="button" class="btn" data-hc-menu>접속 통계</button>
       ${S.confirmDelete ? `<button type="button" class="btn danger" data-action="delete-account-yes">정말 삭제하기</button><button type="button" class="btn" data-action="delete-account-no">취소</button>`
       : `<button type="button" class="btn ghost danger-text" data-action="delete-account">계정 삭제</button>`}</div>
     ${S.confirmDelete ? '<p class="fine">내 약속, 메모, 감사, 점검 기록과 계정이 지워지고 연결도 해제돼요. 되돌릴 수 없어요.</p>' : ''}
